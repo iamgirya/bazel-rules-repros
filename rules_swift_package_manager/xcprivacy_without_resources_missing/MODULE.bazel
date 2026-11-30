@@ -1,0 +1,24 @@
+module(name = "xcprivacy_without_resources_missing")
+
+bazel_dep(name = "rules_swift_package_manager", version = "1.26.0")
+bazel_dep(name = "bazel_skylib", version = "1.9.2")
+bazel_dep(name = "apple_support", version = "2.12.0")
+bazel_dep(
+    name = "rules_swift",
+    version = "4.3.0",
+    repo_name = "build_bazel_rules_swift",
+)
+
+swift_deps = use_extension(
+    "@rules_swift_package_manager//:extensions.bzl",
+    "swift_deps",
+)
+swift_deps.from_package(
+    resolved = "//:Package.resolved",
+    swift = "//:Package.swift",
+)
+use_repo(
+    swift_deps,
+    "swift_package",
+    "swiftpkg_swift_target_no_resources",
+)

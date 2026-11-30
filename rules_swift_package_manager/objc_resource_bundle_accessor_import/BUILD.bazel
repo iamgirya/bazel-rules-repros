@@ -1,0 +1,11 @@
+load("@swiftpkg_objc_with_resources//:ObjcWithResources.rspm.bzl", "ObjcWithResources")
+
+# Build the ObjcWithResources target. Its .m source explicitly imports
+# "resource_bundle_accessor.h". With rspm 1.26.0 this fails because:
+# 1. The generated header is named *_ObjcResourceBundleAccessor.h, not
+#    resource_bundle_accessor.h.
+# 2. The directory containing the generated header is not on the include path.
+alias(
+    name = "objc_with_resources",
+    actual = "@swiftpkg_objc_with_resources//:ObjcWithResources.rspm",
+)

@@ -1,0 +1,21 @@
+module(name = "package_minimum_os_below_oldest_supported", version = "0.0.0")
+
+bazel_dep(name = "rules_swift_package_manager", version = "1.26.0")
+bazel_dep(name = "apple_support", version = "2.12.0")
+bazel_dep(name = "rules_swift", version = "4.3.0")
+bazel_dep(name = "rules_apple", version = "5.4.0")
+
+apple_cc_configure = use_extension(
+    "@apple_support//crosstool:setup.bzl",
+    "apple_cc_configure_extension",
+)
+use_repo(apple_cc_configure, "local_config_apple_cc")
+
+swift_deps = use_extension(
+    "@rules_swift_package_manager//:extensions.bzl",
+    "swift_deps",
+)
+swift_deps.from_package(
+    swift = "//:Package.swift",
+)
+use_repo(swift_deps, "swift_package", "swiftpkg_below_oldest_supported")
