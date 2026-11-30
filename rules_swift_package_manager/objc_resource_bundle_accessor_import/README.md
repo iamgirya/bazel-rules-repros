@@ -1,33 +1,33 @@
-# objc_resource_bundle_accessor_import
+# rules_swift_package_manager: Objective-C sources can't import `resource_bundle_accessor.h`
 
-Reproduces: rules_swift_package_manager issue #<ISSUE>
+For an Objective-C target with resources, Xcode generates `resource_bundle_accessor.h` in the
+target's `DerivedSources` directory and puts that directory on the header search path, so a
+source can `#import "resource_bundle_accessor.h"`. rules_swift_package_manager names the
+generated header `<target>_ObjcResourceBundleAccessor.h` and doesn't add its directory to the
+include path, so the import fails.
 
-An Objective-C target with resources fails to build when its source
-explicitly imports `resource_bundle_accessor.h`.
+`third_party/objc_with_resources` is a local package with such a target.
+`xcodebuild -scheme objc_with_resources -destination 'generic/platform=iOS Simulator' build`
+in that directory succeeds.
 
-SwiftPM generates `resource_bundle_accessor.h` in a target-specific
-derived-sources directory and adds that directory to the header search path, so
-`#import "resource_bundle_accessor.h"` works. `rules_swift_package_manager`
-1.26.0 names the generated header `*_ObjcResourceBundleAccessor.h` and does not
-add the directory to the include path, so the explicit import fails.
+## Running
 
-## Reproduce
-
-```
+```sh
 ./run.sh
 ```
 
-Expected: build succeeds.  
-Actual (rspm 1.26.0): `'resource_bundle_accessor.h' file not found`
-
-## Verify the fix
+With rules_swift_package_manager 1.26.0 from BCR:
 
 ```
-./run.sh /path/to/rules_swift_package_manager  # checked-out fix branch
+fatal error: 'resource_bundle_accessor.h' file not found
 ```
 
-## Versions
+To try a local checkout instead of the release:
 
-- rules_swift_package_manager 1.26.0
-- Bazel 9.3.3
-- Xcode 26.2
+```sh
+./run.sh /path/to/rules_swift_package_manager
+```
+
+With the header generated under its Xcode name and directory the build succeeds.
+
+Checked with Bazel 9.3.3, Xcode 26.2, macOS 15.7.

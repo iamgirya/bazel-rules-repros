@@ -1,7 +1,5 @@
-// SwiftPM places resource_bundle_accessor.h in a target-specific derived-sources
-// directory and adds that directory to the header search path.  Some packages
-// import the header explicitly rather than relying on the compiler's -include
-// flag.  This file reproduces that pattern.
+// Xcode puts resource_bundle_accessor.h on the header search path, so this
+// import works there.
 #import "resource_bundle_accessor.h"
 #import "ObjcWithResources.h"
 
