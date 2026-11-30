@@ -1,0 +1,1 @@
+# The benchmark only fetches @swiftpkg_vendor_pkg; no build targets needed here.
