@@ -93,4 +93,4 @@ PLIST
 make_zip
 
 bazel fetch "${args[@]+"${args[@]}"}" @swiftpkg_mybin//:MyBin.rspm
-echo "fetch succeeded — swift package describe ran on the extracted XCFramework"
+echo "fetch succeeded"

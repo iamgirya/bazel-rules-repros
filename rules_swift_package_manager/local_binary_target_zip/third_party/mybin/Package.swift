@@ -8,7 +8,7 @@ let package = Package(
         .library(name: "MyBin", targets: ["MyBin"]),
     ],
     targets: [
-        // Local binaryTarget with a .zip path; rspm extracts it before describe.
+        // Local binaryTarget with a .zip path.
         .binaryTarget(
             name: "MyBin",
             path: "MyBin.zip"

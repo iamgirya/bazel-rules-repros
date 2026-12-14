@@ -36,6 +36,9 @@ To try a local checkout instead of the release:
 ./run.sh /path/to/rules_swift_package_manager
 ```
 
-With the archive extracted before `describe` the fetch succeeds.
+`describe` is fixed in SwiftPM itself (swiftlang/swift-package-manager#8809, Swift 6.3 /
+Xcode 26.4 and later). rules_swift_package_manager then still has to extract the archive to
+find the XCFramework: [#2748](https://github.com/cgrindel/rules_swift_package_manager/pull/2748)
+does that. With Swift 6.2 and earlier `describe` keeps failing.
 
 Checked with Bazel 9.3.3, Xcode 26.2, macOS 15.7.
