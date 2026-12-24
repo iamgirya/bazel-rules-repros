@@ -1,0 +1,22 @@
+load("@rules_apple//apple:ios.bzl", "ios_application")
+load("@rules_cc//cc:objc_library.bzl", "objc_library")
+
+objc_library(
+    name = "lib",
+    srcs = ["app.m"],
+)
+
+ios_application(
+    name = "app",
+    bundle_id = "com.example.app",
+    families = ["iphone", "ipad"],
+    infoplists = ["Info.plist"],
+    minimum_os_version = "15.0",
+    resources = [":assets"],
+    deps = [":lib"],
+)
+
+filegroup(
+    name = "assets",
+    srcs = glob(["Assets.xcassets/**"]),
+)
