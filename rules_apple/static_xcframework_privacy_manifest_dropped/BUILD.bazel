@@ -1,0 +1,25 @@
+load("@rules_apple//apple:apple.bzl", "apple_static_xcframework_import")
+load("@rules_apple//apple:ios.bzl", "ios_application")
+load("@rules_cc//cc:objc_library.bzl", "objc_library")
+
+# Created by make_xcframework.sh; has PrivacyInfo.xcprivacy at the framework root.
+apple_static_xcframework_import(
+    name = "sensor",
+    xcframework_imports = glob(["Sensor.xcframework/**"]),
+)
+
+objc_library(
+    name = "main",
+    srcs = ["main.m"],
+    alwayslink = True,
+    deps = [":sensor"],
+)
+
+ios_application(
+    name = "app",
+    bundle_id = "com.example.app",
+    families = ["iphone"],
+    infoplists = ["Info.plist"],
+    minimum_os_version = "16.0",
+    deps = [":main"],
+)
